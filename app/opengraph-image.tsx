@@ -10,7 +10,7 @@ export default function SocialImage() {
       <div style={{ fontSize:34, fontWeight:700, color:"#a6f7c6" }}>madeye.cloud</div>
       <div style={{ marginTop:36, fontSize:78, fontWeight:700, lineHeight:1.06 }}>Your business deserves</div>
       <div style={{ fontSize:78, fontWeight:700, color:"#a6f7c6" }}>a better website.</div>
-      <div style={{ marginTop:30, fontSize:27, color:"#d2e8d9" }}>Web design for small businesses</div>
+      <div style={{ marginTop:30, fontSize:27, color:"#d2e8d9" }}>Web design for your businesses</div>
     </div>, size,
   );
 }

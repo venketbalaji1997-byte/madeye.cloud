@@ -100,14 +100,14 @@ button:disabled { cursor:not-allowed; }
 .work-heading { display:flex; align-items:end; justify-content:space-between; gap:18px; }
 .text-link { display:inline-flex; align-items:center; gap:7px; color:#245b42; font-size:13px; font-weight:850; white-space:nowrap; }
 .text-link:hover { text-decoration:underline; }
-.project-list { display:grid; gap:18px; }
-.project-list.full { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.project { display:grid; grid-template-columns:1.15fr 1fr; background:#fff; border:1px solid #d5e4d7; border-radius:17px; overflow:hidden; }
-.project-list.full .project { grid-template-columns:1fr; }
+.project-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.project { display:grid; grid-template-rows:auto 1fr; background:#fff; border:1px solid #d5e4d7; border-radius:17px; overflow:hidden; }
 .project-image { position:relative; min-height:240px; display:grid; place-items:center; overflow:hidden; background:radial-gradient(at 75% 30%,#346b51,#10271e 75%); }
 .project-image > img { object-fit:cover; }
-.project-image .studio-preview { width:82%; margin:24px 0; transform:rotate(-3deg); }
-.project-content { padding:clamp(25px,4.5vw,58px); align-self:center; }
+.kaarigai-preview { background:radial-gradient(ellipse at center,#f9cc52 0%,#f8d975 55%,#f6e9bf 100%); }
+.kaarigai-preview > img { width:190px; height:auto; border-radius:14px; box-shadow:0 8px 28px #845c1e26; }
+.project-content { display:flex; align-items:flex-start; flex-direction:column; padding:clamp(25px,4.5vw,58px); }
+.project-content .button { margin-top:auto; }
 .project-content h3 { margin:8px 0; font-size:clamp(29px,3.2vw,45px); line-height:1.05; font-weight:850; letter-spacing:-.065em; }
 .project-content p { margin:10px 0 20px; }
 .benefits-inner,.faq-inner,.contact-layout { display:grid; grid-template-columns:1fr 1fr; gap:55px; }
@@ -190,7 +190,7 @@ button:disabled { cursor:not-allowed; }
   .section { padding-block:52px; }
   .section-heading { margin-bottom:24px; }
   .page-intro { padding-block:56px; }
-  .project,.project-list.full,.benefits-inner,.faq-inner,.contact-layout { grid-template-columns:1fr; }
+  .project-list,.benefits-inner,.faq-inner,.contact-layout { grid-template-columns:1fr; }
   .process ol { grid-template-columns:1fr; gap:10px; }
   .contact-layout .section-heading,.faq .section-heading,.benefits .section-heading { margin-bottom:0; }
   .cta-inner { align-items:flex-start; flex-direction:column; }

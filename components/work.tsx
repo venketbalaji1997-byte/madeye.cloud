@@ -25,25 +25,31 @@ export function HeroArt() {
   </div>;
 }
 
-const projects = [
-  { name: "Modern Beauty Studio", category: "Booking website", href: "/demos/booking",
-    description: "A salon website that lets clients browse treatments, meet the team, and book a time in a few taps.", image: "/images/studio.jpg", alt: "Warm salon interior with arched mirrors and tan styling chairs" },
-  { name: "Daybreak Coffee", category: "Local business website", href: "/demos/cafe",
-    description: "A neighbourhood café site with a short menu, opening hours, and everything visitors need to plan a visit.", image: "/images/cafe.jpg", alt: "Coffee and croissant in the morning light at a café counter" },
-];
-
 export function Work({ full = false }: { full?: boolean }) {
   return <section className="section work-section"><div className="wrap">
-    {!full && <Reveal className="section-heading work-heading"><div><span className="eyebrow">Our work</span><h2>See what we can build.</h2></div>
+    {!full && <Reveal className="section-heading work-heading"><div><span className="eyebrow">Our work</span><h2>See what we build.</h2></div>
       <Link className="text-link" href="/portfolio">View all work <ArrowUpRight size={17} /></Link></Reveal>}
-    <div className={full ? "project-list full" : "project-list"}>
-      {(full ? projects : projects.slice(0, 1)).map((project) => <article className="project" key={project.href}>
-        <div className="project-image">{full
-          ? <Image src={project.image} alt={project.alt} fill sizes="(max-width: 700px) 92vw, 560px" />
-          : <StudioPreview />}</div>
-        <div className="project-content"><span className="eyebrow">{project.category} demo</span><h3>{project.name}</h3>
-          <p>{project.description}</p><Link className="button button-outline" href={project.href}>View demo <ArrowUpRight size={17} /></Link></div>
-      </article>)}
+    <div className="project-list">
+      <article className="project">
+        <div className="project-image kaarigai-preview">
+          <Image src="/images/kaarigai-logo.webp" alt="Kaarigai Designs clothing brand logo" width={220} height={220} />
+        </div>
+        <div className="project-content">
+          <span className="eyebrow">Client website</span><h3>Kaarigai Designs</h3>
+          <p>A website for a made-to-measure bridal and ethnic wear studio, showcasing custom aari work, blouses, and lehengas.</p>
+          <a className="button button-outline" href="https://kaarigai.vercel.app/">Visit client website <ArrowUpRight size={17} /></a>
+        </div>
+      </article>
+      <article className="project">
+        <div className="project-image">
+          <Image src="/images/studio.jpg" alt="Salon interior with arched mirrors and tan styling chairs" fill sizes="(max-width: 700px) 92vw, 590px" />
+        </div>
+        <div className="project-content">
+          <span className="eyebrow">Booking website demo</span><h3>Modern Beauty Studio</h3>
+          <p>A salon website that lets clients browse treatments, meet the team, and book a time in a few taps.</p>
+          <Link className="button button-outline" href="/demos/booking">View demo <ArrowUpRight size={17} /></Link>
+        </div>
+      </article>
     </div>
   </div></section>;
 }

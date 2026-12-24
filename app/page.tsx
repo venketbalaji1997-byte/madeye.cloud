@@ -13,7 +13,7 @@ export default function Home() {
   return <Site>
     <section className="hero"><div className="wrap hero-inner">
       <Enter className="hero-content">
-        <p className="hero-label"><span /> Web design for small businesses</p>
+        <p className="hero-label"><span /> Web design for your businesses</p>
         <h1>Your business deserves a <em>better website.</em></h1>
         <p className="hero-description">We design and build professional websites that help small businesses get found, win enquiries, and take bookings.</p>
         <div className="hero-actions">

@@ -20,16 +20,15 @@ Open [the local website](http://localhost:3000). Run `npm run build` for a produ
 | `/` | Website offer, services, featured project, process, FAQs, and project enquiry links |
 | `/about` | Mission and approach |
 | `/services` | Six website and support services |
-| `/portfolio` | Sample projects with demos |
+| `/portfolio` | Kaarigai Designs client project and the interactive salon demo |
 | `/contact` | Validated enquiry draft |
 | `/demos/booking` | Modern Beauty Studio with simulated appointments |
-| `/demos/cafe` | Daybreak Coffee with a sample menu and visitor information |
 
 ## Architecture
 
 Next.js App Router serves the marketing and demo pages. Shared navigation, sections, and UI live in `components/`. Client components handle menu state, contact drafts, Motion animations, and the booking interaction. Service content and simulated schedules live in `lib/`. Tailwind CSS and site styles define the design system. Next Image serves locally stored, original demo photography. Metadata, a social card, sitemap, and robots rules are generated from the App Router.
 
-The salon and café are fictional sample projects. The booking demo simulates availability for the next three weeks in the visitor’s calendar, then clears sample customer details after confirmation. It does not send data, reserve appointments, or take payments.
+Modern Beauty Studio is a fictional sample project. Its booking demo simulates availability for the next three weeks in the visitor’s calendar, then clears sample customer details after confirmation. It does not send data, reserve appointments, or take payments.
 
 ## Environment variables
 
