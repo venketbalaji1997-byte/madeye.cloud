@@ -1,28 +1,54 @@
 "use client";
 
-import { ArrowRight, Check, Copy } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { services } from "@/lib/content";
 
-export function ContactForm({ email }: { email?: string }) {
-  const [draft, setDraft] = useState("");
+export function ContactForm() {
   const [status, setStatus] = useState("");
-  function prepare(event: FormEvent<HTMLFormElement>) {
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState(false);
+  const [draft, setDraft] = useState("");
+  const inFlight = useRef(false);
+
+  async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    const value = (name: string) => String(fields.get(name) ?? "").trim();
-    if (value("name").length < 2 || value("business").length < 2 || value("description").length < 10) {
-      setStatus("Enter your name, business name, and a project description of at least 10 characters.");
-      return;
-    }
-    const text = [
-      `Name: ${value("name")}`, `Business: ${value("business")}`, `Email: ${value("email")}`,
-      `Phone: ${value("phone") || "Not provided"}`, `Website type: ${value("type")}`, "", value("description"),
+    if (inFlight.current) return;
+    const form = event.currentTarget;
+    const fields = Object.fromEntries(new FormData(form));
+    const enquiryDraft = [
+      `Name: ${fields.name}`, `Business: ${fields.business}`, `Email: ${fields.email}`,
+      `Phone: ${fields.phone || "Not provided"}`, `Website type: ${fields.type}`, "", fields.description,
     ].join("\n");
-    setDraft(text);
-    setStatus("Your enquiry draft is ready.");
+    inFlight.current = true;
+    setPending(true);
+    setError(false);
+    setDraft("");
+    setStatus("Sending your enquiry…");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(fields),
+      });
+      const data = await response.json() as { message: string };
+      setError(!response.ok);
+      setStatus(data.message);
+      if (response.ok) form.reset();
+      if (response.status >= 500) setDraft(enquiryDraft);
+    } catch {
+      setError(true);
+      setDraft(enquiryDraft);
+      setStatus("Your enquiry could not be sent. Please try again.");
+    } finally {
+      inFlight.current = false;
+      setPending(false);
+    }
   }
-  return <form className="contact-form" onSubmit={prepare} onChange={() => { setDraft(""); setStatus(""); }}>
+
+  return <form className="contact-form" action="/api/contact" method="post" onSubmit={send} aria-busy={pending}
+    onChange={() => { if (!inFlight.current) { setStatus(""); setDraft(""); } }}>
+    <fieldset disabled={pending}>
+      <div hidden aria-hidden="true"><label>Company website<input name="companySite" tabIndex={-1} autoComplete="off" /></label></div>
     <div className="fields two-fields">
       <label>Your name<input name="name" autoComplete="name" required minLength={2} maxLength={100} placeholder="Alex Morgan" /></label>
       <label>Business name<input name="business" autoComplete="organization" required minLength={2} maxLength={120} placeholder="Your business" /></label>
@@ -33,15 +59,20 @@ export function ContactForm({ email }: { email?: string }) {
       <option value="" disabled>Select a website type</option>{services.map(({ title }) => <option key={title}>{title}</option>)}<option>I’m still deciding</option>
     </select></label>
     <label>Tell us about your project<textarea name="description" rows={5} minLength={10} maxLength={2000} required placeholder="What does your business do, and what should your site help customers do?" /></label>
-    <button className="button button-dark" type="submit">Prepare enquiry <ArrowRight size={17} /></button>
-    <div role="status" className="form-status">{status}</div>
-    {draft && <div className="draft-actions">
-      <label>Enquiry draft<textarea readOnly rows={6} value={draft} /></label>
+    <button className="button button-dark" type="submit">{pending ? "Sending…" : "Send enquiry"}</button>
+    </fieldset>
+    <p role="status" className="form-status" data-error={error}>{status}</p>
+    {draft && <div className="contact-draft">
+      <label>Keep a copy of your enquiry<textarea readOnly rows={5} value={draft} /></label>
       <button type="button" className="button button-outline" onClick={async () => {
-        try { await navigator.clipboard.writeText(draft); setStatus("Enquiry draft copied."); }
-        catch { setStatus("Copy access is unavailable. Select and copy the draft below."); }
-      }}>{status === "Enquiry draft copied." ? <Check size={16} /> : <Copy size={16} />} Copy draft</button>
-      {email && <a className="button button-outline" href={`mailto:${email}?subject=Website%20enquiry&body=${encodeURIComponent(draft)}`}>Open email app <ArrowRight size={16} /></a>}
+        try {
+          await navigator.clipboard.writeText(draft);
+          setError(false);
+          setStatus("Enquiry copied.");
+        } catch {
+          setStatus("Select the draft to copy it.");
+        }
+      }}>Copy enquiry</button>
     </div>}
   </form>;
 }

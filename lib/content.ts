@@ -23,5 +23,5 @@ export const faq = [
 ];
 
 export const nav = [
-  ["/", "Home"], ["/services", "Services"], ["/portfolio", "Our Work"], ["/about", "About"], ["/contact", "Contact"],
+  ["/", "Home"], ["/services", "Services"], ["/about", "About"], ["/contact", "Contact"],
 ];

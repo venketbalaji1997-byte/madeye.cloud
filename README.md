@@ -1,6 +1,6 @@
 # Madeye.cloud
 
-Madeye.cloud designs and builds practical websites for small businesses. Its brand position is **Your business deserves a better website.** The site shows what the studio offers and lets prospective customers try a complete appointment-booking flow.
+Madeye.cloud designs and builds practical websites for small businesses. Its brand position is **Your business deserves a better website.** The site shows what the studio offers and lets prospective customers send an enquiry.
 
 ## Run locally
 
@@ -17,27 +17,25 @@ Open [the local website](http://localhost:3000). Run `npm run build` for a produ
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Website offer, services, featured project, process, FAQs, and project enquiry links |
+| `/` | Website offer, services, process, FAQs, and project enquiry links |
 | `/about` | Mission and approach |
 | `/services` | Six website and support services |
-| `/portfolio` | Kaarigai Designs client project and the interactive salon demo |
-| `/contact` | Validated enquiry draft |
-| `/demos/booking` | Modern Beauty Studio with simulated appointments |
+| `/contact` | Enquiry form |
 
 ## Architecture
 
-Next.js App Router serves the marketing and demo pages. Shared navigation, sections, and UI live in `components/`. Client components handle menu state, contact drafts, Motion animations, and the booking interaction. Service content and simulated schedules live in `lib/`. Tailwind CSS and site styles define the design system. Next Image serves locally stored, original demo photography. Metadata, a social card, sitemap, and robots rules are generated from the App Router.
-
-Modern Beauty Studio is a fictional sample project. Its booking demo simulates availability for the next three weeks in the visitor’s calendar, then clears sample customer details after confirmation. It does not send data, reserve appointments, or take payments.
+Next.js App Router serves the marketing pages and contact endpoint. Shared navigation, sections, and UI live in `components/`. Client components handle navigation, form submission, and Motion animations. Shared service content and the private mail relay live in `lib/`. Tailwind CSS and site styles define the design system. Next Image serves locally stored photography. Metadata, a social card, sitemap, and robots rules are generated from the App Router.
 
 ## Environment variables
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `SITE_URL` | No | Sets the public canonical origin and sitemap URLs. Falls back to Vercel’s production URL, then `https://madeye.cloud`. |
-| `CONTACT_EMAIL` | No | A verified, public business inbox. Enables a prefilled email draft that visitors send from their own email app. |
+| `CONTACT_EMAIL` | For contact delivery | Private inbox for contact enquiries. Set it as a server-only environment variable. |
 
-Copy `.env.example` to `.env.local` to configure local development. The contact form validates and prepares a draft in the browser. Direct submission requires a separate delivery integration.
+Copy `.env.example` to `.env.local` to configure local development.
+
+The contact form posts to `/api/contact`. The server relays enquiries to FormSubmit, which requires the inbox owner to confirm the form on first use. [FormSubmit help](https://formsubmit.co/help)
 
 ## Deploy on Vercel
 
